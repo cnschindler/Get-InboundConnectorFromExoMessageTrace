@@ -4,6 +4,8 @@ Param
     [string]$Sender,
     [string]$Recipient,
     [string]$Subject,
+    [dateTime]$StartDate,
+    [dateTime]$EndDate,
     [ValidateSet("contains", "startswith", "endswith")]
     $SubjectFilterType
 
@@ -12,6 +14,18 @@ Param
 if ($Subject -and -Not $SubjectFilterType)
 {
     Write-Warning -Message "If you use the 'Subject' parameter, please also specify 'SubjectFilterType'"
+    Exit
+}
+
+if ($Startdate -and -Not $Enddate)
+{
+    Write-Warning -Message "If you use the 'StartDate' parameter, please also specify 'EndDate'"
+    Exit
+}
+
+if ($Enddate -and -Not $Startdate)
+{
+    Write-Warning -Message "If you use the 'EndDate' parameter, please also specify 'StartDate'"
     Exit
 }
 
