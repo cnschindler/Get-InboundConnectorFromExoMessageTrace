@@ -39,7 +39,7 @@ foreach ($Entry in $PSBoundParameters.GetEnumerator())
     $ValidParameters.Add($Entry.Key,$Entry.Value)
 }
 
-$TraceDetail = Get-EOMessageTraceV2 @ValidParameters | Get-EOMessageTraceDetailV2 -Event Receive
+$TraceDetail = Get-MessageTraceV2 @ValidParameters | Get-MessageTraceDetailV2 -Event Receive
 
 if ($TraceDetail)
 {
