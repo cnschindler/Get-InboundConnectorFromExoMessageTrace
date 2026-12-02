@@ -43,12 +43,12 @@ $TraceDetail = Get-MessageTraceV2 @ValidParameters | Get-MessageTraceDetailV2 -E
 
 if ($TraceDetail)
 {
-    $ConnectorData = $TraceDetail.data.split(";") | ? {$_ -match "InboundConnectorData"}
+    $ConnectorData = $TraceDetail.data.split(";") | Where-Object {$_ -match "InboundConnectorData"}
 
     if ($ConnectorData)
     {
         $Name = $ConnectorData.Replace("'S:","").Split("=")[-1]
-        Write-Host -ForegroundColor Green -Object "`nUsed Inbound Connector Name is: $($Name).`n"
+        Write-Host -ForegroundColor Green -Object "`nReceiving Inbound Connector Name is: $($Name).`n"
     }
 
     Else
